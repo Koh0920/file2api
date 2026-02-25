@@ -1,0 +1,32 @@
+[project]
+name = "dbnexus-control-plane"
+version = "0.1.0"
+description = "DB-Nexus control plane CLI"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "boto3>=1.35.0",
+  "fastapi>=0.116.0",
+  "jsonschema>=4.23.0",
+  "modal>=0.73.0",
+  "openai>=1.51.0",
+  "pypdf>=5.0.0",
+  "requests>=2.32.0",
+  "uvicorn>=0.35.0"
+]
+
+[project.optional-dependencies]
+test = [
+  "pytest>=8.3.0"
+]
+
+[project.scripts]
+dbnexus-build = "control_plane.cli:main"
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

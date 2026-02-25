@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://db-nexus.local/schemas/manifest.schema.json",
+  "type": "object",
+  "required": [
+    "tenant_id",
+    "updated_at",
+    "public",
+    "llms_url",
+    "base_url",
+    "openapi_url",
+    "index_status",
+    "index_updated_at",
+    "resources",
+    "files"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "tenant_id": { "type": "string", "minLength": 1 },
+    "updated_at": { "type": "string", "format": "date-time" },
+    "public": { "type": "boolean" },
+    "llms_url": { "type": "string", "format": "uri" },
+    "base_url": { "type": "string", "format": "uri" },
+    "openapi_url": { "type": "string", "format": "uri" },
+    "index_status": {
+      "type": "string",
+      "enum": ["not_public", "pending", "indexed", "failed"]
+    },
+    "index_updated_at": {
+      "type": ["string", "null"],
+      "format": "date-time"
+    },
+    "resources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "primary_key", "r2_key", "item_count", "schema_hash"],
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$"
+          },
+          "primary_key": {
+            "type": "string"
+          },
+          "r2_key": {
+            "type": "string",
+            "minLength": 1
+          },
+          "item_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "schema_hash": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "description": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "files": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "file_id",
+          "r2_key",
+          "filename",
+          "content_type",
+          "size_bytes",
+          "public",
+          "sha256",
+          "uploaded_at"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "file_id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]*$"
+          },
+          "r2_key": {
+            "type": "string",
+            "minLength": 1
+          },
+          "filename": {
+            "type": "string",
+            "minLength": 1
+          },
+          "content_type": {
+            "type": "string",
+            "minLength": 1
+          },
+          "size_bytes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "public": {
+            "type": "boolean"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "uploaded_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      }
+    }
+  }
+}

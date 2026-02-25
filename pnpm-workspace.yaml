@@ -1,0 +1,3 @@
+packages:
+  - apps/data-plane-worker
+  - apps/dashboard

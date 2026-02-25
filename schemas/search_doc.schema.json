@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://db-nexus.local/schemas/search_doc.schema.json",
+  "type": "object",
+  "required": [
+    "tenant_id",
+    "tenant_name",
+    "llms_url",
+    "base_url",
+    "openapi_url",
+    "summary",
+    "updated_at",
+    "public"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "tenant_id": { "type": "string", "minLength": 1 },
+    "tenant_name": { "type": "string", "minLength": 1 },
+    "llms_url": { "type": "string", "format": "uri" },
+    "base_url": { "type": "string", "format": "uri" },
+    "openapi_url": { "type": "string", "format": "uri" },
+    "summary": { "type": "string", "minLength": 1 },
+    "updated_at": { "type": "string", "format": "date-time" },
+    "public": { "type": "boolean" }
+  }
+}

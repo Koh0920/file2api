@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://db-nexus.local/schemas/llms_blueprint.schema.json",
+  "type": "object",
+  "required": ["tenant_name", "context", "tool_summaries", "agent_instructions"],
+  "additionalProperties": false,
+  "properties": {
+    "tenant_name": { "type": "string", "minLength": 1 },
+    "context": { "type": "string", "minLength": 1 },
+    "summary": { "type": "string" },
+    "tool_summaries": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["path", "description"],
+        "additionalProperties": false,
+        "properties": {
+          "path": {
+            "type": "string",
+            "pattern": "^/[a-zA-Z0-9_/{}/.-]+$"
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "agent_instructions": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  }
+}

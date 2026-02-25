@@ -1,0 +1,38 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "dbnexus-data-plane",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-02-25",
+  "workers_dev": true,
+  "ai": {
+    "binding": "AI"
+  },
+  "vectorize": [
+    {
+      "binding": "VECTORIZE",
+      "index_name": "<replace-with-vectorize-index-name>"
+    }
+  ],
+  "kv_namespaces": [
+    {
+      "binding": "DBNEXUS_KV",
+      "id": "<replace-with-kv-namespace-id>"
+    },
+    {
+      "binding": "RATE_LIMIT_KV",
+      "id": "<replace-with-rate-limit-kv-namespace-id>"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "DBNEXUS_DATA",
+      "bucket_name": "<replace-with-r2-bucket-name>"
+    }
+  ],
+  "vars": {
+    "RATE_LIMIT_MAX": "60",
+    "RATE_LIMIT_WINDOW_SEC": "60",
+    "SEARCH_MIN_SCORE": "0.35",
+    "SEARCH_DEFAULT_LIMIT": "8"
+  }
+}
